@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAMPIB - About</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #60a5fa;
+            --success-color: #10b981;
+            --text-color: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --gradient-blue: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background: black;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            padding: 16px 40px;
+            position: relative;
+            z-index: 2;
+            border-bottom: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            transform: translateZ(0);
+            will-change: transform;
+            margin-bottom: 40px;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+            text-align: left;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            text-align: left;
+        }
+
+        header h1 {
+            font-size: 38px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: white;
+            margin-bottom: 5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            line-height: 1.1;
+            text-align: left;
+            background: none;
+            -webkit-background-clip: initial;
+            -webkit-text-fill-color: initial;
+        }
+
+        .product-categories {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+            letter-spacing: 0.1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+            margin-left: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu-bar {
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            padding: 0;
+            border-radius: 0;
+            margin: 0;
+            border: none;
+            width: auto;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .menu-list {
+            display: flex;
+            justify-content: flex-end;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu-list li a {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            padding: 0;
+            border-radius: 0;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            letter-spacing: -0.01em;
+        }
+
+        .menu-list li a:hover {
+            color: var(--primary-light);
+            background: transparent;
+            transform: none;
+            box-shadow: none;
+            letter-spacing: -0.01em;
+        }
+
+        .menu-list li a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: white;
+            transition: width 0.2s ease;
+            transform: none;
+            opacity: 0;
+        }
+
+        .menu-list li a:hover::after {
+            width: 100%;
+            opacity: 1;
+        }
+
+        /* Our Story Section */
+        .our-story-section {
+            background: var(--background);
+            padding: 10px 40px;
+            width: 100%;
+            margin-top: -30px;
+        }
+
+        .our-story-section .section-title {
+            color: black;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 36px;
+            margin-top: 0;
+            padding-top: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(0, 0, 0, 0.8);
+            max-width: 100%;
+            margin: 0;
+        }
+
+        /* About Sections */
+        .section {
+            padding: 80px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #1f2937;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 40px 0 40px;
+            line-height: 1.1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+            margin-left: 0;
+        }
+
+        .about-card {
+            background: transparent;
+            border-radius: 0;
+            padding: 20px 0;
+            text-align: left;
+            border: none;
+            box-shadow: none;
+            transition: all 0.3s ease;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            background: transparent;
+        }
+
+        .about-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: black;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+            padding-bottom: 8px;
+            display: inline-block;
+            font-weight: 400;
+        }
+
+        .about-card p {
+            color: rgba(0, 0, 0, 0.9);
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: var(--background);
+            padding: 0 40px;
+            text-align: center;
+            margin-top: -60px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        /* Team Section */
+        .team-section {
+            background: var(--background);
+            padding: 80px 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            margin: 0 auto 20px;
+            background: var(--gradient-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .team-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .team-role {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            background: var(--background);
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .partners-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .partner-logo {
+            width: 140px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            user-select: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            pointer-events: none;
+        }
+
+        .partner-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+            -khtml-user-drag: none;
+            -moz-user-drag: none;
+            -o-user-drag: none;
+            pointer-events: none;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--background);
+            padding: 80px 40px;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-top: 20px;
+            font-size: 18px;
+            color: var(--text-secondary);
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--background);
+            color: var(--text-secondary);
+            padding: 60px 40px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        footer p {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .our-story-section {
+                padding: 40px 20px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .about-grid, .stats-grid, .team-grid {
+                gap: 20px;
+            }
+
+            .partner-logo {
+                width: 100px;
+                height: 60px;
+            }
+
+            .section-title {
+                font-size: 32px;
+                margin: 30px 0 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-title {
+                font-size: 28px;
+                margin: 20px 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-content">
+                <h1>KAMPIB.</h1>
+            </div>
+            <div class="menu-bar">
+                <ul class="menu-list">
+                    <li><a href="Backend/Authentication Module/login.html" id="loginLink">Account</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="Frontend/Sales Module/laptopsub.html">Products</a></li>
+                    <li><a href="Frontend/Service Module/services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section class="our-story-section">
+        <div class="section" style="padding-top: 0;">
+            <h1 class="section-title">Our Story.</h1>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Who We Are</h3>
+                    <p>KAMPIB is a premium laptop solutions provider, founded with a vision to deliver exceptional computing experiences. We specialize in curating and delivering high-performance laptops while providing comprehensive technical support services.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Our Mission</h3>
+                    <p>We strive to bridge the gap between cutting-edge laptop technology and accessibility. Our mission is to provide premium laptop solutions that empower businesses and individuals to achieve their full potential, backed by unparalleled customer support.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Our Values</h3>
+                    <p>Quality, integrity, and customer satisfaction are at the heart of everything we do. We believe in building lasting relationships with our clients through transparent practices and exceptional service delivery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-section">
+        <h2 class="section-title">Our Impact.</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">100+</div>
+                <div class="stat-label">Products Delivered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Technical Support</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">99.9%</div>
+                <div class="stat-label">Customer Satisfaction</div>
+            </div>
+        </div>
+    </div>
+
+    <section class="partners-section">
+        <h2 class="section-title">Our Trusted Partners.</h2>
+        <p class="hero-subtitle" style="margin-bottom: 40px;">We collaborate with industry leaders to deliver the best technology solutions</p>
+        <div class="partners-grid">
+            <div class="partner-logo">
+                <img src="Assets/Images/Trusted Brand Logos/DELL.svg" alt="Dell">
+            </div>
+            <div class="partner-logo">
+                <img src="Assets/Images/Trusted Brand Logos/HP.svg" alt="HP">
+            </div>
+            <div class="partner-logo">
+                <img src="Assets/Images/Trusted Brand Logos/Lenovo.svg" alt="Lenovo">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Need assistance? Our expert team is here to help</p>
+        <a href="mailto:kampib@gmail.com">kampib@gmail.com</a>
+        <p>&copy; 2025 KAMPIB • <a hre="/privacy">Privacy Policy</a> • <a hre="/terms">Terms of Service</a></p>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+        
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Add scrolled class when user scrolls down
+            if (scrollTop > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+            
+            // Hide header when scrolling down, show when scrolling up
+            if (scrollTop > lastScrollTop && scrollTop > 150) {
+                header.classList.add('hidden');
+            } else {
+                header.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>

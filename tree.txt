@@ -1,0 +1,35 @@
+KAMPIB/
+│
+├── index.html                 
+├── about.html                 
+├── contact.html               
+│
+├── Assets/                    
+│   └── Images/                 
+│       ├── Laptops/           
+│       └── Trusted Brand Logos/
+│
+├── Frontend/                  
+│   ├── Sales Module/           
+│   │   ├── laptopsub.html     
+│   │   ├── customer.html       
+│   │   ├── DELL/               
+│   │   │   └── delllap.html    
+│   │   ├── HP/               
+│   │   └── Lenovo/            
+│   │
+│   └── Service Module/        
+│       ├── services.html       
+│       └── servicedetails.html 
+│
+├── Backend/                   
+│   ├── Authentication Module/ 
+│   │   ├── login.html         
+│   │   ├── profile.html        
+│   │   └── auth.js            
+│   │
+│   ├── Fake Payment Module/   
+│   │
+│   ├── Inventory Module/        
+│
+└── .vscode/                   

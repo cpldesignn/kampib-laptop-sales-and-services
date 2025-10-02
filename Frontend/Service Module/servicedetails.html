@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Request Confirmation - KAMPIB</title>
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import { getFirestore, collection, addDoc, updateDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCaBeXSDnDt2Fy5M323rd351TADllFstTc",
+            authDomain: "kampibdb.firebaseapp.com",
+            projectId: "kampibdb",
+            storageBucket: "kampibdb.firebasestorage.app",
+            messagingSenderId: "476887652024",
+            appId: "1:476887652024:web:7773176f2095c2627fc64d"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // Make db and Firebase functions globally available
+        window.db = db;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.updateDoc = updateDoc;
+        window.doc = doc;
+    </script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-light: #60a5fa;
+            --success-color: #10b981;
+            --success-light: #a7f3d0;
+            --text-color: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --gradient-start: #2563eb;
+            --gradient-end: #1d4ed8;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .success-banner {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1px solid var(--success-light);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 32px;
+            text-align: center;
+            transform-style: preserve-3d;
+            animation: floatIn 0.8s ease-out forwards;
+        }
+
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(20px) rotateX(-10deg); }
+            100% { opacity: 1; transform: translateY(0) rotateX(0); }
+        }
+
+        .success-icon {
+            background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulseGlow 2s infinite;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+
+        .success-icon::before {
+            content: "✓";
+            color: white;
+            font-size: 28px;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .receipt {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05),
+                        0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            padding: 40px;
+            margin-bottom: 32px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        .receipt:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.08),
+                        0 8px 10px -6px rgba(0, 0, 0, 0.03);
+        }
+
+        @keyframes slideUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .receipt-header {
+            text-align: center;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .receipt-header::after {
+            content: "";
+            position: absolute;
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 3px;
+        }
+
+        .receipt-header h1 {
+            color: var(--text-color);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .receipt-header p {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .receipt-section {
+            border-bottom: 1px solid var(--border-color);
+            padding: 24px 0;
+        }
+
+        .receipt-section:last-child {
+            border-bottom: none;
+        }
+
+        .receipt-section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--text-color);
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .receipt-label {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .receipt-value {
+            font-weight: 500;
+            color: var(--text-color);
+        }
+
+        .receipt-total {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+
+        .delivery-highlight {
+            background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 24px 0;
+            border: 1px solid #bfdbfe;
+        }
+
+        .delivery-highlight h3 {
+            color: var(--primary-color);
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .delivery-highlight p {
+            margin: 0;
+            color: #1e40af;
+            font-size: 14px;
+        }
+
+        .reference-id-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .reference-id {
+            font-weight: bold;
+            padding: 8px 12px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            font-family: monospace;
+            letter-spacing: 1px;
+            color: var(--success-color);
+        }
+
+        .copy-btn {
+            background: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .copy-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+        .copy-success {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-success.show {
+            opacity: 1;
+        }
+
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .button {
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 160px;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            border: none;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2),
+                        0 2px 4px -1px rgba(37, 99, 235, 0.1);
+        }
+
+        .button-secondary {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px -3px rgba(37, 99, 235, 0.2),
+                        0 4px 6px -2px rgba(37, 99, 235, 0.1);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .button-primary:hover {
+            background: linear-gradient(135deg, var(--primary-light), var(--gradient-start));
+        }
+
+        .button-secondary:hover {
+            border-color: var(--primary-color);
+            background: #f8fafc;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .receipt {
+                box-shadow: none;
+                padding: 20px;
+            }
+
+            .actions, .button, .copy-btn, .menu-bar {
+                display: none !important;
+            }
+            
+            .success-banner {
+                background: none;
+                border: 1px solid #ccc;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* Menu Bar */
+        .menu-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: black;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .menu-bar h1 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .menu-list {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .menu-list li a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .menu-list li a:hover {
+            color: white;
+        }
+
+        .home-button {
+            display: block;
+            text-align: center;
+            margin: 20px auto;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer p {
+            color: #6b7280;
+            margin-bottom: 6px;
+            font-size: 12px;
+        }
+
+        .footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 13px;
+        }
+
+        .footer .copyright {
+            color: #9ca3af;
+            margin-top: 16px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container animate-in">
+        <div class="success-banner">
+            <div class="success-icon"></div>
+            <h2 style="font-size: 24px; margin: 0 0 12px; color: var(--success-color);">Service Request Confirmed!</h2>
+            <p style="font-size: 16px; color: #059669; margin: 0;">Your service request has been successfully placed and confirmed.</p>
+            <div class="reference-id-container">
+                <span>Reference ID: </span>
+                <span id="reference-id-top" class="reference-id"></span>
+                <button onclick="copyToClipboard('reference-id-top')" class="copy-btn">
+                    <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    Copy
+                </button>
+            </div>
+        </div>
+
+        <div id="copy-success" class="copy-success">Reference ID copied to clipboard!</div>
+
+        <div class="receipt">
+            <div class="receipt-header">
+                <h1>Service Request Details</h1>
+                <p>Keep this receipt for your records</p>
+            </div>
+
+            <div class="receipt-section">
+                <div class="receipt-section-title">Customer Information</div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Name:</span>
+                    <span class="receipt-value" id="customer-name"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Phone Number:</span>
+                    <span class="receipt-value" id="customer-phone"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Email:</span>
+                    <span class="receipt-value" id="customer-email"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Address:</span>
+                    <span class="receipt-value" id="customer-address"></span>
+                </div>
+            </div>
+
+            <div class="receipt-section">
+                <div class="receipt-section-title">Laptop Information</div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Brand:</span>
+                    <span class="receipt-value" id="laptop-brand"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Model:</span>
+                    <span class="receipt-value" id="laptop-model"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Age:</span>
+                    <span class="receipt-value" id="laptop-age"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Problem Details:</span>
+                    <span class="receipt-value" id="problem-details"></span>
+                </div>
+            </div>
+
+            <div class="receipt-section">
+                <div class="receipt-section-title">Service Details</div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Reference ID:</span>
+                    <span class="receipt-value" id="reference-id"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Service Type:</span>
+                    <span class="receipt-value" id="service-type"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Pickup Date:</span>
+                    <span class="receipt-value" id="pickup-date"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Pickup Time:</span>
+                    <span class="receipt-value" id="pickup-time"></span>
+                </div>
+                <div class="receipt-row">
+                    <span class="receipt-label">Submitted On:</span>
+                    <span class="receipt-value" id="submitted-at"></span>
+                </div>
+
+                <div class="receipt-total">
+                    <div class="receipt-row">
+                        <span class="receipt-label">Service Base Fee:</span>
+                        <span class="receipt-value" id="service-price"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="delivery-highlight">
+                <h3>Pickup Schedule</h3>
+                <p id="pickup-schedule">Our technician will pick up your device on the scheduled date and time.</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button onclick="window.print()" class="button button-primary">Print Receipt</button>
+            <a href="services.html" class="button button-secondary">New Service Request</a>
+        </div>
+
+        <a href="javascript:void(0)" onclick="saveToFirebaseAndNavigate()" class="button button-secondary home-button">Back to Home</a>
+    </div>
+
+    <script>
+        // Function to copy text to clipboard
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text).then(
+                function() {
+                    // Show success message
+                    const successElement = document.getElementById('copy-success');
+                    successElement.classList.add('show');
+                    
+                    // Hide after 2 seconds
+                    setTimeout(function() {
+                        successElement.classList.remove('show');
+                    }, 2000);
+                    
+                    console.log('Copying to clipboard was successful!');
+                },
+                function(err) {
+                    console.error('Could not copy text: ', err);
+                    alert('Failed to copy reference ID. Please copy it manually.');
+                }
+            );
+        }
+
+        // Parse URL parameters and display form data
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("servicedetails.html loaded, processing URL parameters");
+            
+            // Get URL parameters
+            const params = new URLSearchParams(window.location.search);
+            console.log("URL parameters received:", Object.fromEntries(params.entries()));
+            
+            if (params.toString() === '') {
+                console.error("No URL parameters found!");
+                alert("No service request data found. Please return to the service form and try again.");
+                return;
+            }
+            
+            // Function to safely set text content
+            function setTextContent(id, value) {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.textContent = value || 'N/A';
+                } else {
+                    console.error(`Element with id '${id}' not found`);
+                }
+            }
+            
+            // Set Reference ID in both places
+            const referenceId = params.get('referenceId') || 'KP-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+            setTextContent('reference-id', referenceId);
+            setTextContent('reference-id-top', referenceId);
+            
+            // Customer Information
+            setTextContent('customer-name', params.get('custName'));
+            setTextContent('customer-phone', params.get('custPhone'));
+            setTextContent('customer-email', params.get('custEmail'));
+            setTextContent('customer-address', params.get('custAddr'));
+            
+            // Laptop Information
+            setTextContent('laptop-brand', params.get('laptopBrand'));
+            setTextContent('laptop-model', params.get('laptopModel'));
+            setTextContent('laptop-age', params.get('laptopAge'));
+            setTextContent('problem-details', params.get('problemDetails'));
+            
+            // Service Details
+            setTextContent('service-type', params.get('serviceType'));
+            setTextContent('service-status', params.get('status') || 'Pending');
+            
+            // Format date if available
+            const pickupDate = params.get('pickupDate');
+            if (pickupDate && pickupDate.trim() !== '') {
+                try {
+                    const formattedDate = new Date(pickupDate).toLocaleDateString('en-US', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                    setTextContent('pickup-date', formattedDate);
+                    
+                    // Update pickup schedule message
+                    const pickupTime = params.get('pickupTime');
+                    const timeSlotMap = {
+                        'morning': '9 AM - 12 PM',
+                        'afternoon': '12 PM - 3 PM',
+                        'evening': '3 PM - 6 PM'
+                    };
+                    const displayTime = timeSlotMap[pickupTime] || pickupTime || 'N/A';
+                    
+                    setTextContent('pickup-schedule', `Our technician will pick up your device on ${formattedDate}, between ${displayTime}.`);
+                } catch (error) {
+                    console.error("Error formatting date:", error);
+                    setTextContent('pickup-date', pickupDate);
+                }
+            } else {
+                setTextContent('pickup-date', 'N/A');
+            }
+            
+            // Time slot mapping
+            const timeSlotMap = {
+                'morning': '9 AM - 12 PM',
+                'afternoon': '12 PM - 3 PM',
+                'evening': '3 PM - 6 PM'
+            };
+            
+            const pickupTime = params.get('pickupTime');
+            const displayTime = timeSlotMap[pickupTime] || pickupTime || 'N/A';
+            setTextContent('pickup-time', displayTime);
+            
+            // Format submission date
+            const submittedAt = params.get('submittedAt');
+            if (submittedAt) {
+                try {
+                    const formattedSubmitDate = new Date(submittedAt).toLocaleString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    setTextContent('submitted-at', formattedSubmitDate);
+                } catch (error) {
+                    console.error("Error formatting submission date:", error);
+                    setTextContent('submitted-at', submittedAt);
+                }
+            } else {
+                setTextContent('submitted-at', new Date().toLocaleString());
+            }
+            
+            // Service price
+            const amount = params.get('amount');
+            if (amount) {
+                // Format as currency
+                try {
+                    const numericAmount = parseFloat(amount.replace(/[^0-9.]/g, ''));
+                    const formattedAmount = new Intl.NumberFormat('en-IN', {
+                        style: 'currency',
+                        currency: 'INR'
+                    }).format(numericAmount);
+                    setTextContent('service-price', formattedAmount);
+                } catch (error) {
+                    console.error("Error formatting amount:", error);
+                    setTextContent('service-price', amount);
+                }
+            } else {
+                setTextContent('service-price', 'N/A');
+            }
+            
+            console.log("Finished populating service details");
+        });
+
+        // Function to save service data to Firebase and navigate to home
+        async function saveToFirebaseAndNavigate() {
+            try {
+                console.log("Saving service details to Firebase...");
+                
+                // Collect all service receipt data
+                const serviceData = {
+                    referenceId: document.getElementById('reference-id').textContent,
+                    custName: document.getElementById('customer-name').textContent,
+                    custPhone: document.getElementById('customer-phone').textContent,
+                    custEmail: document.getElementById('customer-email').textContent,
+                    custAddr: document.getElementById('customer-address').textContent,
+                    laptopBrand: document.getElementById('laptop-brand').textContent,
+                    laptopModel: document.getElementById('laptop-model').textContent,
+                    laptopAge: document.getElementById('laptop-age').textContent,
+                    problemDetails: document.getElementById('problem-details').textContent,
+                    serviceType: document.getElementById('service-type').textContent,
+                    serviceStatus: document.getElementById('service-status').textContent,
+                    pickupDate: document.getElementById('pickup-date').textContent,
+                    pickupTime: document.getElementById('pickup-time').textContent,
+                    servicePrice: document.getElementById('service-price').textContent,
+                    submittedAt: document.getElementById('submitted-at').textContent,
+                    lastUpdated: new Date().toISOString()
+                };
+                
+                console.log("Service data to save:", serviceData);
+                
+                // Check if we have a document ID to update
+                const params = new URLSearchParams(window.location.search);
+                const docId = params.get('docId');
+                
+                if (docId && docId !== 'N/A' && docId !== 'null' && docId !== 'undefined') {
+                    // Update existing document
+                    console.log("Updating existing service document:", docId);
+                    const serviceDocRef = window.doc(window.db, "services", docId);
+                    await window.updateDoc(serviceDocRef, serviceData);
+                    console.log("Service document updated successfully");
+                } else {
+                    // Add new document
+                    console.log("Creating new service document");
+                    const servicesCollection = window.collection(window.db, "services");
+                    const docRef = await window.addDoc(servicesCollection, serviceData);
+                    console.log("Service document added with ID:", docRef.id);
+                }
+                
+                // Navigate to home page
+                console.log("Navigating to home page");
+                window.location.href = "../../index.html";
+                
+            } catch (error) {
+                console.error("Error saving service details to Firebase:", error);
+                alert("There was an error saving your service details. However, we will still redirect you to the home page.");
+                window.location.href = "../../index.html";
+            }
+        }
+    </script>
+</body>
+</html>

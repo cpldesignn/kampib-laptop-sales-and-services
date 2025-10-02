@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAMPIB - Shipping</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        :root {
+            --primary: #0073e6;
+            --primary-dark: #0056b3;
+            --secondary: #f8fafc;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --text-light: #9ca3af;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --white: #ffffff;
+            --shadow-sm: 0px 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0px 10px 25px rgba(0, 0, 0, 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f9fafb 0%, #f3f4f6 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .page-container {
+            width: 100%;
+            max-width: 1200px;
+            padding: var(--spacing-xl);
+        }
+
+        /* Header Section */
+        .checkout-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .page-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .page-title svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--success);
+        }
+
+        .checkout-steps {
+            display: flex;
+            justify-content: center;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 0 var(--spacing-lg);
+            color: var(--text-light);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .step.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .step-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: var(--spacing-sm);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .step.active .step-number {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+        }
+
+        .step-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--border);
+            margin: 0 var(--spacing-sm);
+        }
+
+        /* Main Content */
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: var(--spacing-xl);
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Form Section */
+        .form-container {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--spacing-sm);
+            color: var(--text-primary);
+            font-size: 14px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px var(--spacing-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 115, 230, 0.1);
+            outline: none;
+        }
+
+        select.form-input {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23666666'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
+            background-size: 1rem;
+            padding-right: 2.5rem;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+
+        /* Cart Summary Section */
+        .cart-summary {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-xl);
+            align-self: flex-start;
+            position: relative;
+            height: fit-content;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-details {
+            flex: 1;
+            text-align: left;
+        }
+
+        .cart-item-title {
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .cart-item-subtitle {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .cart-item-price {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .cart-total {
+            margin-top: var(--spacing-lg);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 2px solid var(--border);
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+            margin-top: var(--spacing-lg);
+        }
+
+        .submit-button:hover {
+            background: var(--primary-dark);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .delivery-note {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-md);
+            font-size: 13px;
+        }
+
+        /* Footer */
+        .checkout-footer {
+            margin-top: var(--spacing-2xl);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Add brand heading style from laptopsub.html */
+        .brand-heading {
+            font-size: 38px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #1f2937;
+            text-align: center;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            margin: 20px 0 40px;
+            line-height: 1.1;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .brand-heading {
+                font-size: 32px;
+                margin: 15px 0 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .brand-heading {
+                font-size: 28px;
+                margin: 10px 0 20px;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-summary {
+                position: static;
+                margin-bottom: var(--spacing-xl);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                padding: var(--spacing-lg) var(--spacing-md);
+            }
+
+            .checkout-steps {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checkout-container {
+                gap: var(--spacing-lg);
+            }
+        }
+    </style>
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js"; // Import Firestore
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCaBeXSDnDt2Fy5M323rd351TADllFstTc",
+            authDomain: "kampibdb.firebaseapp.com",
+            projectId: "kampibdb",
+            storageBucket: "kampibdb.firebasestorage.app",
+            messagingSenderId: "476887652024",
+            appId: "1:476887652024:web:7773176f2095c2627fc64d"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app); // Initialize Firestore
+        
+        // Make Firebase functions globally available
+        window.db = db;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.getFirestore = getFirestore;
+
+        function getQueryParams() {
+            const params = {};
+            const queryString = window.location.search.substring(1);
+            const regex = /([^&=]+)=([^&]*)/g;
+            let m;
+            while (m = regex.exec(queryString)) {
+                params[decodeURIComponent(m[1])] = decodeURIComponent(m[2]);
+            }
+            return params;
+        }
+
+        function formatCurrency(amount) {
+            return '₹' + parseFloat(amount).toFixed(2);
+        }
+
+        function updateCartTotals(amount) {
+            const subtotal = parseFloat(amount);
+            const taxRate = 0.18; // 18% GST
+            const tax = subtotal * taxRate;
+            const total = subtotal + tax;
+
+            document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+            document.getElementById('tax').textContent = formatCurrency(tax);
+            document.getElementById('total').textContent = formatCurrency(total);
+            document.getElementById('payment_amount').value = total.toFixed(2);
+        }
+        
+        // Define handlePlaceOrder inside the module and make it globally available
+        window.handlePlaceOrder = async function() {
+            // Get form values
+            const custName = document.getElementById('cust_name').value;
+            const custPhn = document.getElementById('cust_phn').value;
+            const custAddr = document.getElementById('cust_addr').value;
+            const custEmail = document.getElementById('cust_email').value;
+            const paymentType = document.getElementById('payment_type').value;
+            const amount = document.getElementById('payment_amount').value || '1999.00';
+            const productName = document.getElementById('product_name').value || 'Product';
+            
+            // Get current timestamp
+            const now = new Date();
+            const timestamp = now.toISOString();
+            
+            // Generate random invoice number
+            const invoiceNumber = `INV/${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}/${Math.floor(1000 + Math.random() * 9000)}`;
+            
+            // Generate transaction ID for online payments
+            const transactionId = `TXN${Math.floor(100000 + Math.random() * 900000)}`;
+            
+            // Simple validation
+            if (!custName || !custPhn || !custAddr || !custEmail) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            console.log('Place Order clicked - Form values:', {
+                name: custName,
+                phone: custPhn,
+                address: custAddr,
+                email: custEmail,
+                paymentType: paymentType,
+                amount: amount,
+                productName: productName,
+                invoiceNumber: invoiceNumber,
+                timestamp: timestamp
+            });
+
+            // Save order to Firebase
+            async function saveToFirebase() {
+                try {
+                    console.log("Attempting to save order to Firestore...");
+                    // Use the already initialized db instance from the module scope
+                    await addDoc(collection(db, "orders"), {
+                        name: custName,
+                        phone: custPhn,
+                        address: custAddr,
+                        email: custEmail,
+                        paymentType: paymentType,
+                        amount: amount,
+                        productName: productName,
+                        createdAt: new Date(),
+                        invoiceNumber: invoiceNumber,
+                        orderDate: timestamp,
+                        transactionId: transactionId
+                    });
+                    console.log("Order saved successfully to Firestore");
+                    return true;
+                } catch (error) {
+                    console.error("Error saving order to Firestore:", error);
+                    return false;
+                }
+            }
+            
+            // Build query parameters for both scenarios
+            const commonParams = `amount=${encodeURIComponent(amount)}` +
+                `&payment_type=${encodeURIComponent(paymentType)}` +
+                `&invoice_number=${encodeURIComponent(invoiceNumber)}` +
+                `&transaction_id=${encodeURIComponent(transactionId)}` +
+                `&timestamp=${encodeURIComponent(timestamp)}` +
+                `&customer_name=${encodeURIComponent(custName)}` +
+                `&customer_phone=${encodeURIComponent(custPhn)}` +
+                `&customer_email=${encodeURIComponent(custEmail)}` +
+                `&customer_address=${encodeURIComponent(custAddr)}` +
+                `&product_name=${encodeURIComponent(productName)}`;
+            
+            // For Cash on Delivery, save immediately when Place Order is clicked
+            if (paymentType === "Cash On Delivery") {
+                // Show loading indicator if needed
+                document.getElementById('directPaymentBtn').textContent = "Processing...";
+                document.getElementById('directPaymentBtn').disabled = true;
+                
+                // Save to Firebase first, then redirect to receipt
+                const success = await saveToFirebase();
+                if (success) {
+                    console.log("Cash on Delivery order saved to Firebase on Place Order click");
+                } else {
+                    console.error("Failed to save Cash on Delivery order to Firebase");
+                }
+                // Redirect to receipt page - for COD, we always redirect regardless of save success
+                window.location.href = `../../Backend/Fake Payment Module/Receipt Generation/receipt.html?${commonParams}&saved_to_firebase=true`;
+            } else {
+                // For online payment, redirect to payment gateway and save later
+                // Try to save to Firebase, then redirect regardless of the result
+                await saveToFirebase();
+                // For online payment, go to fakepayment.html with all parameters
+                window.location.href = `../../Backend/Fake Payment Module/Gateway/fakepayment.html?${commonParams}`;
+            }
+        };
+
+        window.onload = function() {
+            const params = getQueryParams();
+            if (params.amount) {
+                const amount = params.amount;
+                const productName = params.productName || 'Product';
+                const productImage = params.image || 'images/placeholder.jpg';
+                
+                // Update product name field
+                document.getElementById('product_name').value = productName;
+
+                // Update cart item display
+                const cartItemsContainer = document.querySelector('.cart-items');
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${productName}</div>
+                            <div class="cart-item-subtitle">Quantity: 1</div>
+                        </div>
+                        <div class="cart-item-price">${formatCurrency(amount)}</div>
+                    </div>
+                `;
+
+                // Update totals
+                updateCartTotals(amount);
+            } else {
+                // Show empty cart message
+                const cartItemsContainer = document.querySelector('.cart-items');
+                cartItemsContainer.innerHTML = `
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">Your cart is empty</div>
+                            <div class="cart-item-subtitle">Please add items to your cart</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Existing form validation code
+            document.getElementById('customerForm').addEventListener('submit', async function(event) {
+                event.preventDefault();
+                
+                console.log("Form submission event triggered");
+                
+                // Call our handlePlaceOrder function directly
+                window.handlePlaceOrder();
+            });
+            
+            // Connect the Place Order button to our custom handler
+            document.getElementById('directPaymentBtn').addEventListener('click', window.handlePlaceOrder);
+        };
+    </script>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Header -->
+        <div class="checkout-header">
+            <h1 class="page-title">
+                
+            </h1>
+            
+            <h2 class="brand-heading">Checkout.</h2>
+            
+            <div class="checkout-steps">
+                <div class="step active">
+                    <div class="step-number">1</div>
+                    <span>Shipping</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <span>Payment</span>
+                </div>
+                <div class="step-divider"></div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <span>Confirmation</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="checkout-container">
+            <!-- Customer Form -->
+            <div class="form-container">
+                <form id="customerForm" onsubmit="return false;">
+                    <div class="section-title">Customer Information</div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="cust_name" id="cust_name" class="form-input" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" name="cust_phn" id="cust_phn" class="form-input" placeholder="Enter your phone number" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Delivery Address</label>
+                        <input type="text" name="cust_addr" id="cust_addr" class="form-input" placeholder="Enter your delivery address" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="cust_email" id="cust_email" class="form-input" placeholder="Enter your email address" required>
+                    </div>
+
+                    <div class="section-title">Payment Details</div>
+
+                    <div class="form-group">
+                        <label class="form-label">Payment Type</label>
+                        <select name="payment_type" id="payment_type" class="form-input" required>
+                            <option value="Online">Online Payment</option>
+                            <option value="Cash On Delivery">Cash On Delivery</option>
+                        </select>
+                    </div>
+
+                    <input type="hidden" name="payment_amount" id="payment_amount">
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="cart-summary">
+                <div class="section-title">Order Summary</div>
+                
+                <input type="hidden" name="product_name" id="product_name">
+
+                <div class="cart-items">
+                    <div class="cart-item">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">No items in cart</div>
+                            <div class="cart-item-subtitle">Please add items to your cart</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cart-total">
+                    <div class="price-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Tax (18% GST)</span>
+                        <span id="tax">₹0.00</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+
+                    <button type="button" id="directPaymentBtn" class="submit-button">
+                        Place Order
+                    </button>
+
+                    <div class="delivery-note">
+                        Estimated delivery time: 7-8 business days
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
